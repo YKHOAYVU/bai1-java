@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính lãi suất ngân hàng</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: inline-block; width: 160px; }
+        input { padding: 5px; width: 180px; }
+        button { padding: 6px 15px; cursor: pointer; }
+        #ketQua { margin-top: 15px; font-weight: bold; color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h3>Tính lãi suất ngân hàng (Lãi đơn)</h3>
+
+    <div class="form-group">
+        <label for="tienVay">Số tiền vay (triệu đồng):</label>
+        <input type="number" id="tienVay" placeholder="Ví dụ: 50">
+    </div>
+
+    <div class="form-group">
+        <label for="laiSuat">Lãi suất (%/năm):</label>
+        <input type="number" id="laiSuat" placeholder="Ví dụ: 8">
+    </div>
+
+    <div class="form-group">
+        <label for="soNam">Số năm (n):</label>
+        <input type="number" id="soNam" placeholder="Ví dụ: 2">
+    </div>
+
+    <button onclick="tinhLaiDon()">Tính tiền phải trả</button>
+
+    <div id="ketQua"></div>
+
+    <script>
+        function tinhLaiDon() {
+            let tienVay = parseFloat(document.getElementById("tienVay").value);
+            let laiSuat = parseFloat(document.getElementById("laiSuat").value);
+            let n = parseFloat(document.getElementById("soNam").value);
+
+     
+            if (isNaN(tienVay) || isNaN(laiSuat) || isNaN(n) || tienVay < 0 || laiSuat < 0 || n < 0) {
+                document.getElementById("ketQua").innerText = "Vui lòng nhập đầy đủ số hợp lệ!";
+                return;
+            }
+
+            let laiMotNam = tienVay * (laiSuat / 100);
+            let tongTien = tienVay + n * laiMotNam;
+
+            document.getElementById("ketQua").innerText = 
+                "Số tiền phải trả sau " + n + " năm là: " + tongTien + " (triệu đồng)";
+        }
+    </script>
+</body>
+</html>
